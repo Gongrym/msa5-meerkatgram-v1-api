@@ -1,4 +1,4 @@
-CREATE TABLE users(
+CREATE TABLE IF NOT EXISTS  users(
     `id`            BIGINT          PRIMARY KEY AUTO_INCREMENT,
     `email`         VARCHAR(100)    NOT NULL,
     `password`      VARCHAR(255)    NOT NULL,
@@ -41,7 +41,6 @@ CREATE TABLE IF NOT EXISTS `comments` (
     INDEX `idx_comments_post_id_created_at_id` (`post_id`, `created_at`, `id`)
 );
 
--- 좋아요를 취소해도 행은 남기고 `is_liked`를 FALSE로 변경
 CREATE TABLE IF NOT EXISTS `likes` (
     `id`            BIGINT          PRIMARY KEY AUTO_INCREMENT,
     `post_id`       BIGINT          NOT NULL,
