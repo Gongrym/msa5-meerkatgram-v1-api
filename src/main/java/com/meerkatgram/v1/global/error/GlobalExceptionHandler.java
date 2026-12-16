@@ -19,9 +19,9 @@ import org.springframework.web.multipart.MultipartException;
 public class GlobalExceptionHandler {
     */
 /*
-     * Meerkatgram 커스텀 예외 처리
-     * @param e BusinessException
-     *//*
+ * Meerkatgram 커스텀 예외 처리
+ * @param e BusinessException
+ *//*
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<GlobalResponseDTO<Void>> handle(BusinessException e) {
