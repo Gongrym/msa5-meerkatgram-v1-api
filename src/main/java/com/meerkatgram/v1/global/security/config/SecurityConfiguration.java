@@ -6,6 +6,7 @@ import com.meerkatgram.v1.global.security.jwt.config.JwtProperties;
 import jdk.jfr.Enabled;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -28,6 +29,7 @@ public class SecurityConfiguration {
             .formLogin(AbstractHttpConfigurer::disable) // 홈 로그인 기능 비활성화
             .logout(AbstractHttpConfigurer::disable) // 기본 로그아웃 기능 비활성화
             .csrf(AbstractHttpConfigurer::disable) // CSRF 토큰인증 비활성화
+            .cors(Customizer.withDefaults()) // 'corsConfigurationSource()' Bean을 적용
             // 컨트롤러에 도착하기 전에 Access Token 확인 필터를 실행
             .addFilterBefore(
                 new JwtAuthenticationFilter(jwtProvider, jwtProperties, objectMapper), // 실행할 필터 인스턴스
