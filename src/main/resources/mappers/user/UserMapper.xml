@@ -27,4 +27,15 @@
         where deleted_at is null
           and email = #{email}
     </select>
+
+    <update id="updateRefreshToken">
+        update users
+        set
+        refresh_token = #{refreshToken}
+        , updated_at = now()
+        where
+        id = #{id}
+    </update>
+
 </mapper>
+
