@@ -51,6 +51,15 @@ public class CookieManager {
             .map(Cookie::getValue);
     }
 
+    /**
+     * 리프래시 토큰 쿠키 제거 (주의: 쿠키를 생성할 때와 같은 쿠키명과 경로를 사용해야 제거가 된다.)
+     *   - 제거의 원리는 기존의 쿠키를 새로운 쿠키정보로 덮어쓰기하는 것이다.
+     * @param response 레스폰스객체
+     */
+    public void removeRefreshToken(HttpServletResponse response) {
+        this.addCookie(response, cookieProperties.refreshTokenName(), null, 0, "/api/auth/reissue-token");
+    }
+
     private void addCookie(HttpServletResponse response, String name, String value, int maxAge, String path){
         Cookie cookie = new Cookie(name, value); // 해당 이름과 값으로 쿠키 인스턴스 생성
         cookie.setPath(path); // 쿠키를 설정한 path에서만 보내도록 하는 설정
