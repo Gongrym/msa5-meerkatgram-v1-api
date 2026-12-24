@@ -5,7 +5,7 @@
     <select id="countByPostId" resultType="long">
         SELECT COUNT(*) cnt
         FROM likes
-        WHERE post_id = ${id}
+        WHERE post_id = #{id}
           AND is_liked = TRUE
           AND deleted_at IS NULL;
     </select>

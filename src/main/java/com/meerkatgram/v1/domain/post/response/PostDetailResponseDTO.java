@@ -9,9 +9,8 @@ public record PostDetailResponseDTO(
     String content,
     String image,
     AuthorResponseDTO author,
-    LocalDateTime created_At,
-    LocalDateTime deleted_At,
-    LocalDateTime updated_At,
+    LocalDateTime createdAt,
+    LocalDateTime updatedAt,
     long likeCount,
     boolean liked
 ) {
@@ -23,7 +22,6 @@ public record PostDetailResponseDTO(
             post.getImage(),
             AuthorResponseDTO.from(post.getAuthor()),
             post.getCreatedAt(),
-            post.getDeletedAt(),   // ← 추가
             post.getUpdatedAt(),
             likeCount,
             liked
