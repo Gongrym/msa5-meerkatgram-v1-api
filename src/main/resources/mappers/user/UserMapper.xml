@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.meerkatgram.v1.domain.user.mapper.UserMapper">
+    <resultMap
+            id="userResultMap"
+            type="com.meerkatgram.v1.domain.user.entity.User"
+            autoMapping="true">
+        <id property="id" column="id"/>
+    </resultMap>
+
+    <select id="findByEmail" resultMap="userResultMap">
+        select id
+             , email
+             , password
+             , nickname
+             , provider
+             , role
+             , profile
+             , refresh_token
+             , is_withdraw
+             , withdrawn_at
+             , created_at
+             , updated_at
+             , deleted_at
+        from users
+        where deleted_at is null
+          and email = #{email}
+    </select>
+
+    <select id="findById" resultMap="userResultMap">
+        select id
+             , email
+             , password
+             , nickname
+             , provider
+             , role
+             , profile
+             , refresh_token
+             , is_withdraw
+             , withdrawn_at
+             , created_at
+             , updated_at
+             , deleted_at
+        from users
+        where deleted_at is null
+          and id = #{id}
+    </select>
+
+    <select id="findByEmailWithDeleted" resultMap="userResultMap">
+        select id
+             , email
+             , password
+             , nickname
+             , provider
+             , role
+             , profile
+             , refresh_token
+             , is_withdraw
+             , withdrawn_at
+             , created_at
+             , updated_at
+             , deleted_at
+        from users
+        where email = #{email}
+    </select>
+
+    <select id="findByNicknameWithDeleted" resultMap="userResultMap">
+        select id
+             , email
+             , password
+             , nickname
+             , provider
+             , role
+             , profile
+             , refresh_token
+             , is_withdraw
+             , withdrawn_at
+             , created_at
+             , updated_at
+             , deleted_at
+        from users
+        where nickname = #{nickname}
+    </select>
+
+    <!--
+    useGeneratedKeys: DB 자동 생성키
+    keyProperty: DB에서 생성된 PK값을 셋팅할 entity객체의 필드명
+    -->
+
+    <insert id="insert" parameterType="com.meerkatgram.v1.domain.user.entity.User"
+            useGeneratedKeys="true"
+            keyProperty="id"
+    >
+        insert into users(email, password, nickname, provider, role, profile, is_withdraw,
+                          created_at, updated_at)
+        values (#{email},
+                #{password},
+                #{nickname},
+                #{provider},
+                #{role},
+                #{profile},
+                #{isWithdraw},
+                Now(),
+                Now())
+    </insert>
+
+    <update id="updateRefreshToken">
+        update users
+        set refresh_token = #{refreshToken}
+          , updated_at    = now()
+        where id = #{id}
+    </update>
+
+    <update id="rotateRefreshToken">
+        update users
+        set refresh_token = #{newRefreshToken}
+          , updated_at    = now()
+        where id = #{id}
+          and refresh_token = #{oldRefreshToken}
+    </update>
+
+</mapper>
+
